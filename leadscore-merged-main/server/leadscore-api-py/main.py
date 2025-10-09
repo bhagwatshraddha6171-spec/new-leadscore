@@ -68,27 +68,50 @@ connector = Connector()
 
 # ---------- helper functions ----------
 
-def getconn():
-    # Private IP or Public IP are handled by the connector; default uses public with IAM.
-    # If you attached the instance via --add-cloudsql-instances and use Unix socket:
-    #   host = f"{DB_SOCKET_DIR}/{INSTANCE}"
-    # but with connector we pass only INSTANCE and driver params.
-    conn = connector.connect(
-        INSTANCE,
-        "pymysql",
-        user=DB_USER,
-        password=DB_PASS,
-        db=DB_NAME,
-        ip_type=IPTypes.PUBLIC  # or IPTypes.PRIVATE if using private IP + VPC connector
-    )
-    return conn
+import os
+from sqlalchemy import create_engine
 
-engine = create_engine(
-    "mysql+pymysql://",
-    creator=getconn,
-    pool_pre_ping=True,
-    pool_recycle=1800,
-)
+# Get DB credentials from environment variables
+db_user = os.getenv("DB_USER")
+db_pass = os.getenv("DB_PASSWORD")
+db_name = os.getenv("DB_NAME")
+db_host = os.getenv("DB_HOST")  # This can be socket path or IP address
+
+# ✅ Option 1: If connecting via Public IP
+SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{leaduser}:{Leadscore123}@{terraform-project-472706:us-central1:leadscore-sql-from-tf}/{leadscore}"
+
+# ✅ Option 2: If connecting via Cloud SQL Unix Socket (more secure)
+# SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{db_user}:{db_pass}@/{db_name}?unix_socket=/cloudsql/YOUR_INSTANCE_CONNECTION_NAME"
+
+# Create engine
+# engine = create_engine(
+#     SQLALCHEMY_DATABASE_URL,
+#     pool_pre_ping=True,
+#     pool_recycle=1800,
+# )
+
+
+# def getconn():
+#     # Private IP or Public IP are handled by the connector; default uses public with IAM.
+#     # If you attached the instance via --add-cloudsql-instances and use Unix socket:
+#     #   host = f"{DB_SOCKET_DIR}/{INSTANCE}"
+#     # but with connector we pass only INSTANCE and driver params.
+#     conn = connector.connect(
+#         INSTANCE,
+#         "pymysql",
+#         user=DB_USER,
+#         password=DB_PASS,
+#         db=DB_NAME,
+#         ip_type=IPTypes.PUBLIC  # or IPTypes.PRIVATE if using private IP + VPC connector
+#     )
+#     return conn
+
+# engine = create_engine(
+#     "mysql+pymysql://",
+#     creator=getconn,
+#     pool_pre_ping=True,
+#     pool_recycle=1800,
+# )
 
 def load_users():
     if not os.path.exists(API_USERS_FILE):
@@ -294,11 +317,11 @@ def create_lead(payload: LeadIn):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"MySQL error: {e}")
 
-    # 2) Write to Firestore
-    try:
-        doc_ref = fs.collection("leads").document()  # auto-id
-        doc_ref.set({"name": payload.name, "email": payload.email})
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Firestore error: {e}")
+    # # 2) Write to Firestore
+    # try:
+    #     doc_ref = fs.collection("leads").document()  # auto-id
+    #     doc_ref.set({"name": payload.name, "email": payload.email})
+    # except Exception as e:
+    #     raise HTTPException(status_code=500, detail=f"Firestore error: {e}")
 
-    return {"ok": True}
+   return {"ok": True}
