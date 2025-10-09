@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-//const API_BASE = import.meta.env.VITE_API_URL || "https://backend-68138027697.us-central1.run.app";
-const API_BASE ="https://backend-68138027697.us-central1.run.app";
+const API_BASE = import.meta.env.VITE_API_URL || "https://localhost:8080";
+//const API_BASE ="https://backend-68138027697.us-central1.run.app";
 
 export default function AuthModal({ redirectPath }: { redirectPath?: string }) {
   const navigate = useNavigate();
