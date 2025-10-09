@@ -47,9 +47,10 @@ def read_root():
     return {"status": "ok"}
 
 
-# port = int(os.environ.get("PORT", 8080))  # use PORT env variable
-# if __name__ == "__main__":
-#     uvicorn.run(app, host="0.0.0.0", port=port)
+port = int(os.environ.get("PORT", 8080))  # use PORT env variable
+import uvicorn
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=port)
     
 # DEV: allow all origins for ease of local testing; tighten in production
 
