@@ -313,3 +313,7 @@ def create_lead(payload: LeadIn):
     #     raise HTTPException(status_code=500, detail=f"Firestore error: {e}")
 
    return {"ok": True}
+
+@app.get("/")
+def root():
+    return {"message": "Backend running!"}
