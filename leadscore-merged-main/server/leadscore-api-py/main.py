@@ -57,62 +57,49 @@ app.add_middleware(
 
 
 
-DB_USER  = os.getenv("DB_USER", "leaduser")
-DB_PASS  = os.getenv("DB_PASS", "Leadscore123")
-DB_NAME  = os.getenv("DB_NAME", "leadscore")
-INSTANCE = os.getenv("INSTANCE_CONNECTION_NAME", "terraform-project-472706:us-central1:leadscore-sql-from-tf")  # "project:region:instance"
-REGION   = os.getenv("REGION", "us-central1")     # just informational
-#DB_SOCKET_DIR = os.getenv("DB_SOCKET_DIR", "/cloudsql")  # for Unix socket
+# DB_USER  = os.getenv("DB_USER", "leaduser")
+# DB_PASS  = os.getenv("DB_PASS", "Leadscore123")
+# DB_NAME  = os.getenv("DB_NAME", "leadscore")
+# INSTANCE = os.getenv("INSTANCE_CONNECTION_NAME", "terraform-project-472706:us-central1:leadscore-sql-from-tf")  # "project:region:instance"
+# REGION   = os.getenv("REGION", "us-central1")     # just informational
+# #DB_SOCKET_DIR = os.getenv("DB_SOCKET_DIR", "/cloudsql")  # for Unix socket
 
-connector = Connector()
+# connector = Connector()
 
 # ---------- helper functions ----------
 
-import os
-from sqlalchemy import create_engine
+# import os
+# from sqlalchemy import create_engine
 
 # Get DB credentials from environment variables
-db_user = os.getenv("DB_USER")
-db_pass = os.getenv("DB_PASSWORD")
-db_name = os.getenv("DB_NAME")
-db_host = os.getenv("DB_HOST")  # This can be socket path or IP address
+# db_user = os.getenv("DB_USER")
+# db_pass = os.getenv("DB_PASSWORD")
+# db_name = os.getenv("DB_NAME")
+# db_host = os.getenv("DB_HOST")  # This can be socket path or IP address
 
 # ✅ Option 1: If connecting via Public IP
-SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{leaduser}:{Leadscore123}@{terraform-project-472706:us-central1:leadscore-sql-from-tf}/{leadscore}"
-engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_pre_ping=True, pool_recycle=1800)
+# SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{db_user}:{db_pass}@{db_host}/{db_name}"
+# engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_pre_ping=True, pool_recycle=1800)
 
-# ✅ Option 2: If connecting via Cloud SQL Unix Socket (more secure)
-# SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{db_user}:{db_pass}@/{db_name}?unix_socket=/cloudsql/YOUR_INSTANCE_CONNECTION_NAME"
+connector = Connector()
 
-# Create engine
-# engine = create_engine(
-#     SQLALCHEMY_DATABASE_URL,
-#     pool_pre_ping=True,
-#     pool_recycle=1800,
-# )
+def getconn():
+    conn = connector.connect(
+        os.environ["DB_HOST"],  # your instance name
+        "pymysql",
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        db=os.environ["DB_NAME"],
+        ip_type=IPTypes.PUBLIC  # or IPTypes.PRIVATE if using private IP + VPC connector
+    )
+    return conn
 
-
-# def getconn():
-#     # Private IP or Public IP are handled by the connector; default uses public with IAM.
-#     # If you attached the instance via --add-cloudsql-instances and use Unix socket:
-#     #   host = f"{DB_SOCKET_DIR}/{INSTANCE}"
-#     # but with connector we pass only INSTANCE and driver params.
-#     conn = connector.connect(
-#         INSTANCE,
-#         "pymysql",
-#         user=DB_USER,
-#         password=DB_PASS,
-#         db=DB_NAME,
-#         ip_type=IPTypes.PUBLIC  # or IPTypes.PRIVATE if using private IP + VPC connector
-#     )
-#     return conn
-
-# engine = create_engine(
-#     "mysql+pymysql://",
-#     creator=getconn,
-#     pool_pre_ping=True,
-#     pool_recycle=1800,
-# )
+engine = create_engine(
+    "mysql+pymysql://",
+    creator=getconn,
+    pool_pre_ping=True,
+    pool_recycle=1800,
+)
 
 def load_users():
     if not os.path.exists(API_USERS_FILE):
