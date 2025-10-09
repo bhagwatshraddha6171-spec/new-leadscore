@@ -79,6 +79,7 @@ db_host = os.getenv("DB_HOST")  # This can be socket path or IP address
 
 # ✅ Option 1: If connecting via Public IP
 SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{leaduser}:{Leadscore123}@{terraform-project-472706:us-central1:leadscore-sql-from-tf}/{leadscore}"
+engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_pre_ping=True, pool_recycle=1800)
 
 # ✅ Option 2: If connecting via Cloud SQL Unix Socket (more secure)
 # SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{db_user}:{db_pass}@/{db_name}?unix_socket=/cloudsql/YOUR_INSTANCE_CONNECTION_NAME"
