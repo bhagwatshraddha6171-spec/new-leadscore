@@ -40,12 +40,9 @@ app = FastAPI(title="LeadScore Lite API - Auth")
 def root():
     return {"message": "Backend running!"}
 
+port = int(os.environ.get("PORT", 8080))  # use PORT env variable
 if __name__ == "__main__":
-    import os
-    import uvicorn
-
-    port = int(os.environ.get("PORT", 8080))  # Cloud Run uses PORT=8080
-    uvicorn.run("main:app", host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=port)
     
 # DEV: allow all origins for ease of local testing; tighten in production
 
