@@ -36,6 +36,10 @@ FROM_EMAIL = os.getenv("FROM_EMAIL", SMTP_USER or "no-reply@leadscore.local")
 
 app = FastAPI(title="LeadScore Lite API - Auth")
 
+@app.get("/")
+def root():
+    return {"message": "Backend running!"}
+    
 # DEV: allow all origins for ease of local testing; tighten in production
 
 app.add_middleware(
@@ -313,7 +317,3 @@ def create_lead(payload: LeadIn):
     #     raise HTTPException(status_code=500, detail=f"Firestore error: {e}")
 
    return {"ok": True}
-
-@app.get("/")
-def root():
-    return {"message": "Backend running!"}
