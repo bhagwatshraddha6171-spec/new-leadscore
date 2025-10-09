@@ -40,9 +40,9 @@ app = FastAPI(title="LeadScore Lite API - Auth")
 def read_root():
     return {"message": "Hello World"}
 
-port = int(os.environ.get("PORT", 8080))  # use PORT env variable
-if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=port)
+# port = int(os.environ.get("PORT", 8080))  # use PORT env variable
+# if __name__ == "__main__":
+#     uvicorn.run(app, host="0.0.0.0", port=port)
     
 # DEV: allow all origins for ease of local testing; tighten in production
 
