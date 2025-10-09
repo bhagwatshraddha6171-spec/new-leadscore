@@ -37,8 +37,8 @@ FROM_EMAIL = os.getenv("FROM_EMAIL", SMTP_USER or "no-reply@leadscore.local")
 app = FastAPI(title="LeadScore Lite API - Auth")
 
 @app.get("/")
-def root():
-    return {"message": "Backend running!"}
+def read_root():
+    return {"message": "Hello World"}
 
 port = int(os.environ.get("PORT", 8080))  # use PORT env variable
 if __name__ == "__main__":
