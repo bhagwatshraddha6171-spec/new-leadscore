@@ -17,10 +17,10 @@ export default function AuthModal({ redirectPath }: { redirectPath?: string }) {
     setLoading(true);
     try {
       const res = await fetch(`${API_BASE}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+});
 
       const parsed = await res.json();
       if (!res.ok) throw new Error(parsed.detail || parsed.message || "Login failed");
