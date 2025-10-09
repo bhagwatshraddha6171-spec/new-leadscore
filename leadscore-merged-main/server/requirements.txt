@@ -84,5 +84,6 @@ SQLAlchemy[asyncio]==2.0.32
 asyncmy==0.2.9
 # Firestore (optional mirror)
 google-cloud-firestore==2.16.0
-pymysql
+
+
 
